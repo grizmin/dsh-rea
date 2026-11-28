@@ -4,6 +4,24 @@ Notable changes to `dsh-rea`, the DeepSeek Harness adapter for
 [REA](https://github.com/morluto/rea). This adapter pins an exact REA release, so the
 upstream version is part of every entry.
 
+## Unreleased — synced with upstream 6.10.2
+
+Merges upstream `JeremyWangCY/dsh-rea` master, which merged PR #2 (category-scoped
+exposure) and moved on to REA 6.10.1.
+
+### Changed
+
+- **Package name and versioning follow upstream:** `@jwbo6/dsh-rea`, with versions that
+  mirror REA (`6.10.2` here). Earlier fork tags (`v0.5.1` to `v0.7.0`) used the old
+  `dsh-rea` name. The browser bundle now registers by package name, so a profile must
+  install the plugin under the name `@jwbo6/dsh-rea`.
+- **REA 6.10.1** (263 tools). REA now enforces its Node range at startup
+  (`^22.23.4 || ^24.22.1 || >=26.12.1`): on the DeepSeek Harness desktop app's
+  built-in Node 24.21.0 it refuses to start, so set `nodeCommand` to a supported Node.
+- **Toolchain:** `scripts/setup-rea-tools.ps1` now installs Ghidra 12.2 and JDK 25, as
+  REA 6.10.1 requires (was 12.1.4 and 21). The JDK goes to `jdk-<major>`, so an existing
+  `jdk-21` is left in place and `jdk-25` is added next to it.
+
 ## 0.7.0 — REA 6.8.0, synced with upstream
 
 Brings the fork back in line with upstream `JeremyWangCY/dsh-rea` master (the merged
