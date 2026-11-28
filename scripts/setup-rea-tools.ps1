@@ -40,11 +40,11 @@ $ErrorActionPreference = 'Stop'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
 # ---- pins ---------------------------------------------------------------
-$GHIDRA_VER   = '12.1.4'
+$GHIDRA_VER   = '12.2'
 $JADX_VER     = '0.7.1'
 $JADX_SHA256  = '6e5eacf500b64292bfb73c49797c1958f6ee44646e43e868039ae7feb573ff75'
 $WABT_VER     = '1.0.42'
-$JDK_MAJOR    = '21'
+$JDK_MAJOR    = '25'
 
 # The REA version follows the rea-agents pin in this repository's package.json.
 # The script may be run from anywhere, so locate package.json by walking up from
@@ -170,20 +170,20 @@ New-Item -ItemType Directory -Force $tmp | Out-Null
 Say "root: $Root"
 Say "REA version: $REA_VER$(if ($ReaVersion) { ' (from -ReaVersion)' } else { ' (from package.json rea-agents pin)' })"
 
-# ---- JDK 21 (Temurin) ---------------------------------------------------
-$jdkDir = Join-Path $Root 'jdk-21'
+# ---- JDK (Temurin, the major Ghidra needs) ------------------------------
+$jdkDir = Join-Path $Root "jdk-$JDK_MAJOR"
 if (Fresh $jdkDir) {
-    $z = Join-Path $tmp 'jdk21.zip'
+    $z = Join-Path $tmp "jdk$JDK_MAJOR.zip"
     Get-File "https://api.adoptium.net/v3/binary/latest/$JDK_MAJOR/ga/windows/x64/jdk/hotspot/normal/eclipse?project=jdk" $z
     Expand-Tool $z (Join-Path $tmp 'jdk_x')
     Flatten-Into (Join-Path $tmp 'jdk_x') $jdkDir
     Ok "jdk -> $jdkDir"
 } else { Ok "jdk present (skip)" }
 
-# ---- Ghidra 12.1.4 ------------------------------------------------------
+# ---- Ghidra (exact version) --------------------------------------------
 # REA pins EXACTLY this version; rea doctor checks it. Resolve the dated asset
-# from the specific release tag (NOT /latest, which now points at 12.2 and has
-# no 12.1.4 asset). Override the tag with -GhidraTag if the naming ever changes.
+# from the specific release tag (NOT /latest, which moves on to newer releases
+# that lack this asset). Override the tag with -GhidraTag if the naming changes.
 $ghDir = Join-Path $Root "ghidra_${GHIDRA_VER}_PUBLIC"
 if (Fresh $ghDir) {
     $ghTag = if ($GhidraTag) { $GhidraTag } else { "Ghidra_${GHIDRA_VER}_build" }
@@ -194,7 +194,7 @@ if (Fresh $ghDir) {
     }
     $z = Join-Path $tmp 'ghidra.zip'
     Get-File $url $z
-    Expand-Tool $z $Root                        # extracts ghidra_12.1.4_PUBLIC\ into $Root
+    Expand-Tool $z $Root                        # extracts ghidra_<ver>_PUBLIC\ into $Root
     if (-not (Test-Path $ghDir)) {
         $g = Get-ChildItem $Root -Directory | Where-Object { $_.Name -like "ghidra_${GHIDRA_VER}_PUBLIC*" } | Select-Object -First 1
         if ($g) { $ghDir = $g.FullName }
