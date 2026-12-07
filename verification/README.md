@@ -5,7 +5,7 @@
 > was actually verified stays intact. Current numbers for the dependency this
 > repository pins today live in [`schema-measurement.json`](schema-measurement.json);
 > the reproducibility steps still apply unchanged. See the note at the end of this
-> file for the 6.8.0 and 6.10.1 re-verification status.
+> file for the 6.8.0, 6.10.1 and 7.0.0 re-verification status.
 
 ## Conclusion
 
@@ -112,7 +112,7 @@ is reproducible without the plugin, affects every tool that reads artifacts, and
 fixable from this repository. It needs an upstream report; the fixture cannot be adjusted
 to avoid it because the check runs on every entry open.
 
-## Re-verification against 6.10.1 (this change)
+## Re-verification against 6.10.1 (historical)
 
 The dependency moved from `6.8.0` to `6.10.1`, and the plugin's own version now tracks
 the REA release it wraps (`6.10.1`) instead of an independent `0.x` number, so one
@@ -160,3 +160,53 @@ snapshots saved by an earlier REA must be recreated, not re-exported.
 `verify/integration.mjs` **35/35**, `verify/lazy-exposure.mjs` **10/10**.
 `verify/schema-measurement.json`, `verification/integration-report.json`,
 `verification/native-result.json` and `verification/ptc-result.json` were regenerated.
+
+## Re-verification against 7.0.0 (this change)
+
+The dependency moved from `6.10.1` to `7.0.0` and the plugin's version tracks it
+(`dsh-rea 7.0.0`). REA 7.0's documented breaking change is **delivery, not the
+catalog**: a result above the agent budget now returns a compact projection plus an
+`agent-budget-summary`, with the complete Evidence retained and reachable through
+`inspect_analysis_view` or `get_evidence_bundle`. Target failures also moved from
+`details.format_failure` to `details.failure_kind` with a top-level `retry`.
+
+**Catalog and skill, measured from the live server.** `node verify/measure.mjs`:
+**263 → 274 tools**, model-side projection **318,856 → 377,936 bytes**
+(`fullCatalogBytes` 412,639), PTC generated SDK text **201,597 → 215,804 bytes**,
+prompts unchanged at **six with 25 arguments**, skill `tool_count=263` →
+**`tool_count=274`** (its `metadata.version` stayed `63`), still **eight** reference documents.
+
+**Adapter source changes this bump did need:**
+
+- `lib/categories.js` covers the five tools that landed in `other`: `inspect_deb_package`,
+  `inspect_oci_image_layout` and `inspect_yara_matches` into `native`, `inspect_vsix_package`
+  into `web`, and `inspect_esp_nvs` into `firmware`. No category id, description or
+  default list changed, so `/rea` and the gate behave exactly as before.
+- `verify/integration.mjs` reads the new envelope: the first text block is the
+  projection, the second the `agent-budget-summary` naming the retained record, and
+  the last content block a `resource_link` to `rea://evidence/<id>`. It also stops
+  projecting a projection — 7.0 refuses an `inspect_analysis_view` whose parent is
+  itself a view — so every later retained-evidence reference uses
+  `normalized_result.parent_evidence_id` when the call was over budget. That path is
+  now one extra check, hence **36/36**.
+
+Nothing else in the adapter needed to change: results are forwarded verbatim, so the
+new delivery reaches the model exactly as upstream emits it, and the plugin still
+carries no literal version, tool count or byte figure.
+
+**Node floor unchanged** at `^22.23.4 || ^24.22.1 || >=26.12.1`. The suites ran on the
+dedicated Node 24.22.3 runtime already kept at `~/.dsh/dsh-rea-node` and selected through
+`nodeCommand`; the system `25.2.1` is outside the range. One local environment note, not
+a project defect: on this machine an identical `node.exe` copied under the Desktop
+workspace cannot create files under `%LOCALAPPDATA%\Temp` (EPERM) while the same binary
+under `~/.dsh` and `Program Files` can, and REA's analysis workers need a writable temp
+root — that copy fails with `capability_unavailable` and `REA Windows native self-test
+failed`. Choose a runtime location that can write to the temp root, or point
+`TEMP`/`TMP` at a writable path.
+
+**Result on Node 24.22.3:** `node --test test/*.test.mjs` **169/169**,
+`verify/integration.mjs` **36/36**, `verify/lazy-exposure.mjs` **10/10**,
+`verify/connection.mjs` **12/12**, `verify/vendor-bridge.mjs` **13 patches, byte-identical**.
+`verification/schema-measurement.json`, `verification/integration-report.json`,
+`verification/upstream-tools.json`, `verification/native-result.json` and
+`verification/ptc-result.json` were regenerated.

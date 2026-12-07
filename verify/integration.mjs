@@ -96,8 +96,28 @@ try {
  const argsEqual={}; const baseline=await direct.callTool({name:'analyze_javascript_application',arguments:input},undefined,{timeout:300000})
  assert.equal(baseline.isError,undefined)
  assert.ok(baseline.structuredContent)
- const baselineEnvelope=JSON.parse(baseline.content.filter(c=>c.type==='text').map(c=>c.text).join('\n'))
- pass('reference MCP successful Evidence',{evidence_id:baselineEnvelope.evidence_id})
+ // REA 7.0 answers an over-budget call with the retained Evidence first, then a
+ // delivery summary and a resource_link to the complete record, so the envelope
+ // is the FIRST text block and the rest describes what was withheld.
+ const textBlocks=baseline.content.filter(c=>c.type==='text')
+ const baselineEnvelope=JSON.parse(textBlocks[0].text)
+ const delivery=textBlocks.length>1?JSON.parse(textBlocks[1].text).delivery:undefined
+ if(delivery) {
+  // Block 0 is then a projection (an `inspect_analysis_view` summary) of the
+  // complete record, so the delivery names that record's id, not the
+  // projection's own id; accept either and require it to be the one linked.
+  assert.equal(delivery.kind,'agent-budget-summary')
+  const retained=[baselineEnvelope.evidence_id,baselineEnvelope.parameters?.parent_evidence_id]
+  assert.ok(retained.includes(delivery.evidence_id),'the summary must name the retained record it truncated: '+delivery.evidence_id+' not in '+retained.join(','))
+  assert.ok(delivery.complete_bytes>delivery.budget_bytes)
+  assert.equal(baseline.content.at(-1).uri,`rea://evidence/${delivery.evidence_id}`)
+  pass('reference MCP over-budget delivery is explicit and links the retained Evidence',{budget:delivery.budget_bytes,complete:delivery.complete_bytes})
+ }
+ // With retained delivery the envelope IS a projection, and 7.0 refuses to
+ // project a projection, so every later retained-evidence reference must name
+ // the record the projection points at.
+ const retainedId=baselineEnvelope.parameters?.parent_evidence_id??baselineEnvelope.evidence_id
+ pass('reference MCP successful Evidence',{evidence_id:retainedId})
  for(const mode of ['native','ptc']) {
   // close_binary intentionally clears retained Evidence. Restore the reference
   // producer before each mode, exactly as a fresh user investigation would.
@@ -213,8 +233,8 @@ try {
    pass(`${mode}: ${tool} ${expectedSuccess?'output':'upstream error'} parity`)
    return raw
   }
-  await parity('inspect_analysis_view',{source:{kind:'retained-evidence',evidence_id:baselineEnvelope.evidence_id},view:{kind:'summary'}})
-  await parity('trace_javascript_semantics',{application:{kind:'retained-evidence',evidence_id:baselineEnvelope.evidence_id},query:{direction:'backward-provenance',seed:{kind:'property',name:'Authorization'}}})
+  await parity('inspect_analysis_view',{source:{kind:'retained-evidence',evidence_id:retainedId},view:{kind:'summary'}})
+  await parity('trace_javascript_semantics',{application:{kind:'retained-evidence',evidence_id:retainedId},query:{direction:'backward-provenance',seed:{kind:'property',name:'Authorization'}}})
   await parity('get_evidence_bundle',{detail:'summary'},true,'bundle-shape')
   await parity('inspect_web_network_capture',{capture_path:fileURLToPath(new URL('minimal.har',fixture)),format:'har'})
   if(mode==='native') await parity('open_binary',{path:fileURLToPath(new URL('missing.bin',fixture))},false)

@@ -1,8 +1,8 @@
 # dsh-rea
 
-Full [REA](https://github.com/morluto/rea) 6.10.1 MCP tools and its original version-matched skill for DeepSeek Harness. English | [中文](README.zh.md)
+Full [REA](https://github.com/morluto/rea) 7.0.0 MCP tools and its original version-matched skill for DeepSeek Harness. English | [中文](README.zh.md)
 
-**Lazy by default:** the 263 tool schemas and the skill stay out of a request until you run `/rea` — 318,856 bytes per request saved in native mode (~197 KB in PTC) when they are not needed.
+**Lazy by default:** the 274 tool schemas and the skill stay out of a request until you run `/rea` — 377,936 bytes per request saved in native mode (~211 KB in PTC) when they are not needed.
 
 ## Lazy exposure (default since v0.4)
 
@@ -28,7 +28,7 @@ The command reveals first, then queues everything after `/rea` as an **ordinary 
 
 `/rea off` re-masks the tools immediately and is durable across a reload: a session that ends hidden stays hidden. It only affects the session that ran it.
 
-**Why not infer from keywords:** inference is a guess, and a wrong guess costs the whole catalog (530 KB in native mode). It is also wrong precisely where it is most expensive — discussing this gate necessarily names its trigger words. `/rea` is the user saying it outright.
+**Why not infer from keywords:** inference is a guess, and a wrong guess costs the whole catalog (378 KB in native mode). It is also wrong precisely where it is most expensive — discussing this gate necessarily names its trigger words. `/rea` is the user saying it outright.
 
 A keyword path still exists, opt-in:
 
@@ -47,23 +47,23 @@ Return to the previous always-on catalogue:
 ```
 ## Load only what you need (categories)
 
-Revealing the whole catalog costs 318,856 bytes of model-side schema per request (REA 6.10.1 advertises compact input schemas by default; `REA_MCP_INPUT_SCHEMA_PROFILE=full` makes it larger), and most sessions need a slice of it. Every upstream tool belongs to exactly one **category**, and a session can reveal only the categories it needs. Measured on REA 6.10.1 with `node verify/measure.mjs`:
+Revealing the whole catalog costs 377,936 bytes of model-side schema per request (REA 7.0.0 advertises compact input schemas by default; `REA_MCP_INPUT_SCHEMA_PROFILE=full` makes it larger), and most sessions need a slice of it. Every upstream tool belongs to exactly one **category**, and a session can reveal only the categories it needs. Measured on REA 7.0.0 with `node verify/measure.mjs`:
 
 | Category | Tools | Model-side schema bytes |
 |---|---:|---:|
-| `native` | 85 | 99,784 |
-| `android` | 33 | 32,422 |
-| `apple` | 13 | 9,314 |
-| `managed` | 10 | 15,691 |
-| `web` | 31 | 53,542 |
-| `wasm` | 2 | 3,840 |
-| `dynamic` | 25 | 28,983 |
-| `providers` | 7 | 5,534 |
-| `firmware` | 12 | 15,402 |
-| `capture` | 6 | 8,056 |
-| `reconstruction` | 39 | 46,024 |
+| `native` | 92 | 124,150 |
+| `android` | 33 | 37,132 |
+| `apple` | 14 | 10,793 |
+| `managed` | 10 | 17,807 |
+| `web` | 32 | 59,713 |
+| `wasm` | 2 | 3,923 |
+| `dynamic` | 25 | 28,391 |
+| `providers` | 7 | 5,727 |
+| `firmware` | 14 | 26,268 |
+| `capture` | 6 | 7,890 |
+| `reconstruction` | 39 | 55,867 |
 
-The rows add up to the catalog minus about 200 bytes of JSON array punctuation. `native` is the broad binary-analysis family and the largest, so a native-only session carries about 31% of the catalog (about 69% less). A name no rule maps yet falls into `other`, which is loadable like any category, and `test/categories.test.mjs` fails on an REA bump that leaves any tool there.
+The rows add up to the catalog minus 275 bytes of JSON array punctuation (273 commas and 2 brackets). `native` is the broad binary-analysis family and the largest, so a native-only session carries about 33% of the catalog (about 67% less). A name no rule maps yet falls into `other`, which is loadable like any category, and `test/categories.test.mjs` fails on an REA bump that leaves any tool there.
 
 ```text
 /rea                       reveal the default categories (everything unless you narrow it)
@@ -93,12 +93,12 @@ Recommended profile for native work on Windows, where REA's packet and signal to
 
 ## What is preserved
 
-- All **263 upstream tools**, including navigation, decompilation, Android/ADB, managed code, JavaScript/Electron and runtime analysis. No invented entry/navigate/analyze tiers.
+- All **274 upstream tools**, including navigation, decompilation, Android/ADB, managed code, JavaScript/Electron and runtime analysis. No invented entry/navigate/analyze tiers.
 - Original input schemas and descriptions, with stable DSH names `mcp__rea__<upstream-name>`.
 - The official `@deepseek-ai/dsh-mcp-client` handles pagination, notifications, cancellation, lifecycle, output validation and attachment projection.
 - Original `reverse-engineer-anything` skill, its upstream `tool_count` and all eight references. The plugin registers the package's skill with its own resource directory; it does not overwrite Codex/user skills.
-- Original stateful upstream MCP process and complete Evidence `content`/`structuredContent`. No result summaries or reconstructed IDs.
-- All **six original MCP prompts** with their 25 arguments and the original dynamic completions, reachable from the composer's `/` menu on the *same* REA Client, process and analysis session as the 263 tools.
+- Original stateful upstream MCP process and upstream's own Evidence `content`/`structuredContent`, including 7.0's over-budget delivery: the projection, the `agent-budget-summary` naming the retained record, and the `resource_link` to the complete Evidence are forwarded verbatim rather than flattened or re-summarized here.
+- All **six original MCP prompts** with their 25 arguments and the original dynamic completions, reachable from the composer's `/` menu on the *same* REA Client, process and analysis session as the 274 tools.
 
 REA is an exact npm dependency, not a reimplementation. Native engines and commercial licenses remain bring-your-own, exactly as upstream.
 
@@ -117,7 +117,7 @@ Fidelity rules of that panel:
 - A generation guard rejects a render whose answer arrives after the connection changed, so a stale template can never be inserted.
 - The menu group is Web-only. CLI/headless profiles follow the same lazy rules; only the `/` group is absent.
 
-Because DSH caches each package's client metadata for the lifetime of a Host process, adding this entry requires **one DSH restart** after upgrading: a running Host that already mounted `dsh-rea` before this version has cached it as a host-only package and will not serve the new bundle until it restarts. No configuration change is needed.
+Because DSH caches each package's client metadata for the lifetime of a Host process, upgrading from a release before v0.5 requires **one DSH restart**: a running Host that already mounted `dsh-rea` before the browser bundle existed has cached it as a host-only package and will not serve that bundle until it restarts. No configuration change is needed. Later releases, 7.0.0 included, keep the same bundle entry and take effect on install.
 
 ## Install
 
@@ -128,14 +128,14 @@ Published on npm as **@jwbo6/dsh-rea** (the unscoped dsh-rea there belongs to a 
 ```
 
 ```text
-https://github.com/JeremyWangCY/dsh-rea/releases/download/v6.10.3/jwbo6-dsh-rea-6.10.3.tgz
+https://github.com/JeremyWangCY/dsh-rea/releases/download/v7.0.0/jwbo6-dsh-rea-7.0.0.tgz
 ```
 
 A release asset is required (the market resolves the `releases/download/<tag>/<name>-<version>.tgz` URL): the repository alone is not enough because it is TypeScript-free only by accident — `lib/` ships pre-built, but there is no build step and no committed dist for other branches. Each release states the pinned `rea-agents` version in its notes.
 
-Verified before publishing: `pnpm test` 169/169, `pnpm verify` 35/35, `pnpm verify:lazy` 10/10, plus a live MCP handshake against the packed tarball (`initialize` → `tools/list` → 263 tools). `@deepseek-ai/dsh-*` services are peer dependencies and are supplied by the DSH host, not by this package. `engines.dsh` accepts DSH 0.1.5-rc.3, the 0.2.0/0.2.1/0.2.2 release lines and 0.2.3-alpha.2; the client bundle registers under the package name (both 0.2.2 and 0.2.3 key their boot graph that way) and the vendored bridge resolves the cordis root context through `Symbol.for('cordis.root')` with a `ctx.root` property fallback for cordis 4.1.
+Verified before publishing: `pnpm test` 169/169, `pnpm verify` 36/36, `pnpm verify:lazy` 10/10, plus a live MCP handshake against the packed tarball (`initialize` → `tools/list` → 274 tools). `@deepseek-ai/dsh-*` services are peer dependencies and are supplied by the DSH host, not by this package. `engines.dsh` accepts DSH 0.1.5-rc.3, the 0.2.0/0.2.1/0.2.2 release lines and 0.2.3-alpha.2; the client bundle registers under the package name (both 0.2.2 and 0.2.3 key their boot graph that way) and the vendored bridge resolves the cordis root context through `Symbol.for('cordis.root')` with a `ctx.root` property fallback for cordis 4.1.
 
-`6.10.3` is a gate-only patch: no upstream REA change, no new capability. The plugin's Node check still admitted the range REA 6.8.0 had accepted, so a gap release such as the 24.21.0 embedded in the desktop build passed the plugin and was then refused by the launcher, which surfaced only as `mcp-client(rea): initial connection or tool synchronization failed`. The check now reads `engines.node` from the pinned `rea-agents` instead of a second hardcoded range, `engines.node` here matches it, and activation refuses an unsupported release up front with the required range and the `nodeCommand` way out. When the launcher itself refuses a start, its exit status and the last stderr lines now ride along in that same message (and in the non-fatal warning when `failOnStartupError: false`), so a cause is never reduced to "connection closed".
+`7.0.0` adopts upstream REA 7.0.0, whose breaking change is delivery, not the catalog: a result above the agent budget now comes back as a compact projection plus an `agent-budget-summary` that names the retained Evidence, and the complete record is paged through `inspect_analysis_view` or fetched through `get_evidence_bundle`. Because the plugin forwards upstream payloads untouched, nothing in this adapter had to be reshaped for it — the differential suite had to learn the new envelope, which is now asserted (projection, budget summary, `resource_link`, and the retained id used for every later reference). Target failures also moved from `details.format_failure` to `details.failure_kind` with a top-level `retry`, which the skill's reference pages carry upstream. The Node floor is unchanged (`^22.23.4 || ^24.22.1 || >=26.12.1`), so a host still needs a supported Node or `nodeCommand`.
 
 For local development, install the absolute directory of this checkout through the plugin manager. Use the currently active profile; Web UI does not necessarily mean the `web` profile (desktop can host the same UI).
 
@@ -180,8 +180,8 @@ Measured in an isolated real Cordis deployment on this machine:
 
 | Presentation | Model-side tool JSON | Generated SDK text |
 |---|---:|---:|
-| native, all 263 | 318,856 bytes | 0 |
-| PTC, `run_code` only | 944 bytes | 201,597 bytes |
+| native, all 274 | 377,936 bytes | 0 |
+| PTC, `run_code` only | 944 bytes | 215,804 bytes |
 
 These are **bytes, not tokenizer counts**. The previous v0.1 claim of ~543k input tokens incorrectly counted MCP output schemas as model input. PTC is not zero-context; SDK text is in the prompt. Its default worker wall limit is 600s, compute limit 60s and output limit 64MiB. Only returned/printed values become the outer result, so return complete Evidence when needed. PTC and native preserve tool results, but they are different model interfaces and are not proven to produce identical answers.
 

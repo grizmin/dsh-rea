@@ -1,5 +1,5 @@
 {
-  "upstream": "6.10.1",
+  "upstream": "7.0.0",
   "node": "24.22.3",
   "checks": [
     {
@@ -7,10 +7,18 @@
       "pass": true
     },
     {
+      "name": "reference MCP over-budget delivery is explicit and links the retained Evidence",
+      "pass": true,
+      "details": {
+        "budget": 32768,
+        "complete": 186790
+      }
+    },
+    {
       "name": "reference MCP successful Evidence",
       "pass": true,
       "details": {
-        "evidence_id": "ev_2f7072389e7c850b813b5a8d4a46ea10c8f0bcb947af5563f6225cd86df73073"
+        "evidence_id": "ev_26ab7c15ac6884219f5196c7c048ebe12e0f3eb5e95cd5cc463fa508dffc3263"
       }
     },
     {
@@ -22,7 +30,7 @@
       "pass": true
     },
     {
-      "name": "native: 263 names / input schemas / descriptions identical",
+      "name": "native: 274 names / input schemas / descriptions identical",
       "pass": true
     },
     {
@@ -86,7 +94,7 @@
       "pass": true
     },
     {
-      "name": "ptc: 263 names / input schemas / descriptions identical",
+      "name": "ptc: 274 names / input schemas / descriptions identical",
       "pass": true
     },
     {
@@ -148,20 +156,20 @@
   ],
   "modes": {
     "native": {
-      "wireToolCount": 263,
-      "toolSchemaBytes": 318856,
+      "wireToolCount": 274,
+      "toolSchemaBytes": 377936,
       "sdkTextBytes": 0,
-      "totalPromptBytes": 319088
+      "totalPromptBytes": 378168
     },
     "ptc": {
       "wireToolCount": 1,
       "toolSchemaBytes": 944,
-      "sdkTextBytes": 201597,
-      "totalPromptBytes": 205236
+      "sdkTextBytes": 215804,
+      "totalPromptBytes": 219431
     }
   },
   "limitations": [
-    "Catalog parity covers 263 tools; it is not execution coverage of all 263 operations.",
+    "Catalog parity covers 274 tools; it is not execution coverage of all 274 operations.",
     "Only deterministic JS/data-flow, one-record HAR, one-member ZIP and state/error/disposal scenarios were compared.",
     "Cancellation tested before dispatch, not during a long-running engine operation.",
     "Native external engines, live browser/Electron, ADB and image attachments were not exercised.",
@@ -177,5 +185,5 @@
     "@deepseek-ai/dsh-code-runtime-worker-thread": "0.1.5-rc.3"
   },
   "moduleRoot": "project checkout node_modules",
-  "toolCount": 263
+  "toolCount": 274
 }
