@@ -1,4 +1,4 @@
 allowBuilds:
   frida: false
 minimumReleaseAgeExclude:
-  - rea-agents@7.0.0
+  - rea-agents@7.1.0

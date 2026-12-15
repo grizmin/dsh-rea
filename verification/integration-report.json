@@ -1,5 +1,5 @@
 {
-  "upstream": "7.0.0",
+  "upstream": "7.1.0",
   "node": "24.22.3",
   "checks": [
     {
@@ -30,7 +30,7 @@
       "pass": true
     },
     {
-      "name": "native: 274 names / input schemas / descriptions identical",
+      "name": "native: 285 names / input schemas / descriptions identical",
       "pass": true
     },
     {
@@ -94,7 +94,7 @@
       "pass": true
     },
     {
-      "name": "ptc: 274 names / input schemas / descriptions identical",
+      "name": "ptc: 285 names / input schemas / descriptions identical",
       "pass": true
     },
     {
@@ -156,20 +156,20 @@
   ],
   "modes": {
     "native": {
-      "wireToolCount": 274,
-      "toolSchemaBytes": 377936,
+      "wireToolCount": 285,
+      "toolSchemaBytes": 411766,
       "sdkTextBytes": 0,
-      "totalPromptBytes": 378168
+      "totalPromptBytes": 411998
     },
     "ptc": {
       "wireToolCount": 1,
       "toolSchemaBytes": 944,
-      "sdkTextBytes": 215804,
-      "totalPromptBytes": 219431
+      "sdkTextBytes": 239889,
+      "totalPromptBytes": 244241
     }
   },
   "limitations": [
-    "Catalog parity covers 274 tools; it is not execution coverage of all 274 operations.",
+    "Catalog parity covers 285 tools; it is not execution coverage of all 285 operations.",
     "Only deterministic JS/data-flow, one-record HAR, one-member ZIP and state/error/disposal scenarios were compared.",
     "Cancellation tested before dispatch, not during a long-running engine operation.",
     "Native external engines, live browser/Electron, ADB and image attachments were not exercised.",
@@ -185,5 +185,5 @@
     "@deepseek-ai/dsh-code-runtime-worker-thread": "0.1.5-rc.3"
   },
   "moduleRoot": "project checkout node_modules",
-  "toolCount": 274
+  "toolCount": 285
 }

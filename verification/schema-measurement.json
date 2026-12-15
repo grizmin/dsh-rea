@@ -1,7 +1,7 @@
 {
   "version": {
     "name": "rea",
-    "version": "7.0.0"
+    "version": "7.1.0"
   },
   "capabilities": {
     "completions": {},
@@ -15,57 +15,57 @@
       "listChanged": true
     }
   },
-  "toolCount": 274,
-  "fullCatalogBytes": 412639,
-  "modelInputBytes": 377936,
-  "inputSchemaBytes": 201668,
-  "outputSchemaBytes": 1371,
-  "descriptionBytes": 157317,
-  "maxPublicNameLength": 48,
+  "toolCount": 285,
+  "fullCatalogBytes": 463578,
+  "modelInputBytes": 411766,
+  "inputSchemaBytes": 198801,
+  "outputSchemaBytes": 1426,
+  "descriptionBytes": 193201,
+  "maxPublicNameLength": 50,
   "byCategory": {
     "native": {
-      "tools": 92,
-      "bytes": 124150
+      "tools": 97,
+      "bytes": 126294
     },
     "android": {
       "tools": 33,
-      "bytes": 37132
+      "bytes": 38724
     },
     "apple": {
       "tools": 14,
-      "bytes": 10793
+      "bytes": 11890
     },
     "managed": {
-      "tools": 10,
-      "bytes": 17807
+      "tools": 13,
+      "bytes": 24059
     },
     "web": {
       "tools": 32,
-      "bytes": 59713
+      "bytes": 65987
     },
     "wasm": {
       "tools": 2,
-      "bytes": 3923
+      "bytes": 3925
     },
     "dynamic": {
-      "tools": 25,
-      "bytes": 28391
+      "tools": 26,
+      "bytes": 32521
     },
     "providers": {
       "tools": 7,
-      "bytes": 5727
+      "bytes": 5908
     },
     "firmware": {
-      "tools": 14,
-      "bytes": 26268
+      "tools": 16,
+      "bytes": 31479
     },
     "capture": {
       "tools": 6,
-      "bytes": 7890
+      "bytes": 8601
     },
     "reconstruction": {
       "tools": 39,
-      "bytes": 55867
+      "bytes": 62092
     },
     "other": {
       "tools": 0,

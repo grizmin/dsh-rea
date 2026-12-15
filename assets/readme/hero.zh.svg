@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="380" viewBox="0 0 1200 380"
+     role="img" aria-labelledby="title desc">
+  <title id="title">dsh-rea — DeepSeek Harness 的 REA 7.1.0 全量适配器</title>
+  <desc id="desc">将 REA 7.1.0 全部 285 个 MCP 工具、6 个任务模板与原版 Skill 接入 DeepSeek Harness，未运行 /rea 前占用 0 KB。</desc>
+
+  <rect width="1200" height="380" rx="20" fill="#0B0F14"/>
+  <rect x="1" y="1" width="1198" height="378" rx="19" fill="none" stroke="#1E293B" stroke-width="2"/>
+
+  <!-- 左侧：项目定位与核心价值 -->
+  <g transform="translate(56 54)">
+    <text x="0" y="20"
+          font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+          font-size="18" font-weight="600" letter-spacing="1.5" fill="#38BDF8">DEEPSEEK HARNESS · MCP 适配器</text>
+
+    <text x="0" y="92"
+          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif"
+          font-size="64" font-weight="700" fill="#F8FAFC">dsh-rea</text>
+
+    <text x="0" y="140"
+          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif"
+          font-size="23" font-weight="500" fill="#CBD5E1">REA 7.1.0 全量接入（285 工具 · 6 模板 · 原版 Skill）</text>
+    <text x="0" y="176"
+          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif"
+          font-size="23" font-weight="500" fill="#CBD5E1">未运行 <tspan font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#38BDF8">/rea</tspan> 前上下文占用 <tspan font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#10B981">0 KB</tspan></text>
+
+    <!-- 元数据标签 -->
+    <g transform="translate(0 218)" font-family="ui-monospace, SFMono-Regular, Menlo, 'PingFang SC', sans-serif" font-size="18" font-weight="600">
+      <rect x="0" y="0" width="116" height="40" rx="8" fill="#131B24" stroke="#263344" stroke-width="1.5"/>
+      <text x="58" y="26" text-anchor="middle" fill="#F8FAFC">v7.1.0</text>
+
+      <rect x="132" y="0" width="212" height="40" rx="8" fill="#131B24" stroke="#263344" stroke-width="1.5"/>
+      <text x="238" y="26" text-anchor="middle" fill="#CBD5E1">DSH 0.1.5 – 0.3.0</text>
+
+      <rect x="360" y="0" width="160" height="40" rx="8" fill="#131B24" stroke="#263344" stroke-width="1.5"/>
+      <text x="440" y="26" text-anchor="middle" fill="#10B981">MIT · 按需加载</text>
+    </g>
+  </g>
+
+  <!-- 右侧：按会话实测 Schema 开销 -->
+  <g transform="translate(656 46)">
+    <rect x="0" y="0" width="488" height="288" rx="14" fill="#111821" stroke="#243142" stroke-width="1.5"/>
+
+    <text x="24" y="34"
+          font-family="ui-monospace, SFMono-Regular, Menlo, 'PingFang SC', sans-serif"
+          font-size="18" font-weight="600" fill="#94A3B8">单会话 SCHEMA 开销（NATIVE 实测）</text>
+
+    <!-- 行 1：默认门控 -->
+    <g transform="translate(24 56)">
+      <rect x="0" y="0" width="440" height="54" rx="8" fill="#0B131C" stroke="#10B981" stroke-width="1.5"/>
+      <circle cx="22" cy="27" r="6" fill="#10B981"/>
+      <text x="40" y="33" font-family="ui-monospace, SFMono-Regular, Menlo, 'PingFang SC', sans-serif" font-size="19" font-weight="600" fill="#F8FAFC">默认（已门控）</text>
+      <text x="422" y="33" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, 'PingFang SC', sans-serif" font-size="19" font-weight="700" fill="#10B981">0 B · 0 工具</text>
+    </g>
+
+    <!-- 行 2：仅 native -->
+    <g transform="translate(24 122)">
+      <rect x="0" y="0" width="440" height="54" rx="8" fill="#0B131C" stroke="#38BDF8" stroke-width="1.5"/>
+      <rect x="2" y="2" width="136" height="50" rx="6" fill="#38BDF8" fill-opacity="0.14"/>
+      <text x="20" y="33" font-family="ui-monospace, SFMono-Regular, Menlo, sans-serif" font-size="19" font-weight="600" fill="#38BDF8">/rea on native</text>
+      <text x="422" y="33" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, 'PingFang SC', sans-serif" font-size="19" font-weight="600" fill="#E2E8F0">126 KB · 97 工具</text>
+    </g>
+
+    <!-- 行 3：全量 -->
+    <g transform="translate(24 188)">
+      <rect x="0" y="0" width="440" height="54" rx="8" fill="#0B131C" stroke="#334155" stroke-width="1.5"/>
+      <rect x="2" y="2" width="436" height="50" rx="6" fill="#64748B" fill-opacity="0.14"/>
+      <text x="20" y="33" font-family="ui-monospace, SFMono-Regular, Menlo, sans-serif" font-size="19" font-weight="600" fill="#CBD5E1">/rea on all</text>
+      <text x="422" y="33" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, 'PingFang SC', sans-serif" font-size="19" font-weight="600" fill="#CBD5E1">412 KB · 285 工具</text>
+    </g>
+
+    <!-- 底部说明 -->
+    <text x="24" y="268"
+          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif"
+          font-size="18" fill="#94A3B8">6 个原版模板常驻 / 菜单 · 与工具共用同一分析会话</text>
+  </g>
+</svg>

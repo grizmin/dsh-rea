@@ -96,14 +96,14 @@ try {
  const argsEqual={}; const baseline=await direct.callTool({name:'analyze_javascript_application',arguments:input},undefined,{timeout:300000})
  assert.equal(baseline.isError,undefined)
  assert.ok(baseline.structuredContent)
- // REA 7.0 answers an over-budget call with the retained Evidence first, then a
- // delivery summary and a resource_link to the complete record, so the envelope
- // is the FIRST text block and the rest describes what was withheld.
+ // REA 7.0+ answers an over-budget call with the retained Evidence (or `{ summary, delivery }` in 7.1+)
+ // and a resource_link to the complete record.
  const textBlocks=baseline.content.filter(c=>c.type==='text')
- const baselineEnvelope=JSON.parse(textBlocks[0].text)
- const delivery=textBlocks.length>1?JSON.parse(textBlocks[1].text).delivery:undefined
+ const parsedFirst=JSON.parse(textBlocks[0].text)
+ const baselineEnvelope=parsedFirst.summary??parsedFirst
+ const delivery=parsedFirst.delivery??(textBlocks.length>1?JSON.parse(textBlocks[1].text).delivery:undefined)
  if(delivery) {
-  // Block 0 is then a projection (an `inspect_analysis_view` summary) of the
+  // The summary is a projection (an `inspect_analysis_view` summary) of the
   // complete record, so the delivery names that record's id, not the
   // projection's own id; accept either and require it to be the one linked.
   assert.equal(delivery.kind,'agent-budget-summary')
@@ -113,7 +113,7 @@ try {
   assert.equal(baseline.content.at(-1).uri,`rea://evidence/${delivery.evidence_id}`)
   pass('reference MCP over-budget delivery is explicit and links the retained Evidence',{budget:delivery.budget_bytes,complete:delivery.complete_bytes})
  }
- // With retained delivery the envelope IS a projection, and 7.0 refuses to
+ // With retained delivery the envelope IS a projection, and 7.0+ refuses to
  // project a projection, so every later retained-evidence reference must name
  // the record the projection points at.
  const retainedId=baselineEnvelope.parameters?.parent_evidence_id??baselineEnvelope.evidence_id
